@@ -1,0 +1,113 @@
+{
+  "raw_video": "G:\\my_project\\chimera-patrol\\scripts\\demo_out\\raw\\page@96c9dacadf234ae8bd1e033b477ee7c4.webm",
+  "segments": [
+    {
+      "name": "load_wall",
+      "kind": "wait",
+      "note": "打开巡检台，等待两路画面出图",
+      "start_s": 0.0,
+      "end_s": 0.44,
+      "observed": {}
+    },
+    {
+      "name": "panorama",
+      "kind": "show",
+      "note": "巡检台全景：两路实时画面与事件流",
+      "start_s": 0.44,
+      "end_s": 6.44,
+      "observed": {
+        "cards": 2
+      }
+    },
+    {
+      "name": "wait_fp_smoke_dismissed",
+      "kind": "wait",
+      "note": "等待 false_positive 路烟火事件变为已拦截",
+      "start_s": 6.44,
+      "end_s": 173.45,
+      "observed": {
+        "event_id": "evt_a3e84a1c1fe1",
+        "camera_id": "false_positive",
+        "event_type": "smoke_fire",
+        "status": "dismissed",
+        "created_ms": 1796114197740,
+        "vlm_verdict": "false_positive",
+        "vlm_confidence": 0.85,
+        "vlm_description": "画面为电厂烟囱正常排放的烟气，受夕阳照射呈橙红色，非火灾烟雾"
+      }
+    },
+    {
+      "name": "open_fp_detail",
+      "kind": "show",
+      "note": "列表筛选后打开详情，展示 VLM 描述",
+      "start_s": 173.45,
+      "end_s": 183.26,
+      "observed": {
+        "event_id": "evt_a3e84a1c1fe1",
+        "vlm_description_on_page": "画面为电厂烟囱正常排放的烟气，受夕阳照射呈橙红色，非火灾烟雾"
+      }
+    },
+    {
+      "name": "wait_intrusion_pending",
+      "kind": "wait",
+      "note": "等待 intrusion_real 路出现一条复核中事件",
+      "start_s": 183.36,
+      "end_s": 183.36,
+      "observed": {
+        "event_id": "evt_010b9a320661"
+      }
+    },
+    {
+      "name": "show_intrusion_flip",
+      "kind": "show",
+      "note": "事件流徽章：复核中 → 已拦截",
+      "start_s": 183.36,
+      "end_s": 197.26,
+      "observed": {
+        "event_id": "evt_010b9a320661",
+        "pending_shown_at_s": 183.41,
+        "final_badge_class": "badge st-dismissed",
+        "final_badge_text": "已拦截（误报）"
+      }
+    },
+    {
+      "name": "pause_fp_detection",
+      "kind": "wait",
+      "note": "点击暂停检测，等待服务端确认",
+      "start_s": 197.26,
+      "end_s": 197.41,
+      "observed": {
+        "camera_id": "false_positive",
+        "paused": true
+      }
+    },
+    {
+      "name": "show_paused",
+      "kind": "show",
+      "note": "画面上出现检测已暂停提示",
+      "start_s": 197.41,
+      "end_s": 200.41,
+      "observed": {}
+    },
+    {
+      "name": "wait_stats_rate",
+      "kind": "wait",
+      "note": "等待统计区返回误报下降率",
+      "start_s": 200.41,
+      "end_s": 200.42,
+      "observed": {
+        "stats_cards_text": "误报下降率\n78.8%\n拦截数 ÷ CV 总报警数\nCV 总报警数\n33\nVLM 拦截（误报）\n26\n确认事件\n4\n待人工\n1\n待人工 1 + 复核失败 0"
+      }
+    },
+    {
+      "name": "show_stats",
+      "kind": "show",
+      "note": "统计区：误报下降率与拦截数",
+      "start_s": 200.42,
+      "end_s": 208.42,
+      "observed": {
+        "stats_cards_text": "误报下降率\n77.1%\n拦截数 ÷ CV 总报警数\nCV 总报警数\n35\nVLM 拦截（误报）\n27\n确认事件\n5\n待人工\n1\n待人工 1 + 复核失败 0"
+      }
+    }
+  ]
+}

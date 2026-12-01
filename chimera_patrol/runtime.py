@@ -255,7 +255,7 @@ class PatrolRuntime:
             ring_buffers=ring_buffers,
             sop_cfg=cfg.sop,
             evidence_cfg=cfg.evidence,
-            timeout_s=cfg.vlm.timeout_s,
+            timeout_s=cfg.sop.check_timeout_s,
             semaphore=semaphore,
             notifier=self._notifier,
         )

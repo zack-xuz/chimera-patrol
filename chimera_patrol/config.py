@@ -230,6 +230,8 @@ class SopSection(_Model):
     window_before_s: float = Field(5, ge=0)
     window_after_s: float = Field(5, ge=0)
     endpoints_inclusive: bool = True
+    # 单次 SOP 判定调用的超时（秒）。独立于 vlm.timeout_s，仅作用于 SOP 检查。
+    check_timeout_s: float = Field(90, gt=0)
 
 
 # ---------------------------------------------------------------- root

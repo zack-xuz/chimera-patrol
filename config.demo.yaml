@@ -147,3 +147,4 @@ sop:
   window_before_s: 5                 # 触发时刻之前的采样窗口（秒，不小于 0）
   window_after_s: 5                  # 触发时刻之后的采样窗口（秒，不小于 0）
   endpoints_inclusive: true          # 采样是否包含窗口两端点
+  check_timeout_s: 90                # 单次 SOP 判定调用的超时（秒，大于 0）。独立于 vlm.timeout_s，评审与兜底不受影响

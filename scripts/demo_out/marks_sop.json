@@ -1,0 +1,73 @@
+{
+  "raw_video": "G:\\my_project\\chimera-patrol\\scripts\\demo_out\\raw\\sop\\page@12a383c040cd931e6bf9e89542732d68.webm",
+  "segments": [
+    {
+      "name": "load_wall",
+      "kind": "wait",
+      "note": "打开巡检台，等待两路画面出图",
+      "start_s": 0.0,
+      "end_s": 0.39,
+      "observed": {}
+    },
+    {
+      "name": "sop_panel_show",
+      "kind": "show",
+      "note": "SOP 面板：选择入场作业准备与样例闯入通道",
+      "start_s": 0.39,
+      "end_s": 3.5,
+      "observed": {
+        "sop": "entry_prep",
+        "camera": "intrusion_real"
+      }
+    },
+    {
+      "name": "trigger_sop",
+      "kind": "wait",
+      "note": "点击触发检查，等待每步判定结束",
+      "start_s": 3.5,
+      "end_s": 26.77,
+      "observed": {
+        "run_id": "sop_cc9fc4ad92ee",
+        "status": "completed",
+        "failure_reason": null,
+        "steps": [
+          [
+            "wear_helmet",
+            "pass",
+            "画面中两名人员头部均可见且均佩戴绿色安全帽",
+            false
+          ],
+          [
+            "wear_gloves",
+            "fail",
+            "多帧中人员双手可见但均未佩戴手套",
+            false
+          ],
+          [
+            "wear_vest",
+            "fail",
+            "仅右侧人员穿反光背心，左侧穿白大褂人员躯干未见反光背心",
+            false
+          ],
+          [
+            "barrier_in_place",
+            "fail",
+            "画面中通道及货架区域四周未见任何隔离栏设置",
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "name": "sop_results_show",
+      "kind": "show",
+      "note": "逐步骤判定结果（通过 / 不通过 / 未知）",
+      "start_s": 26.77,
+      "end_s": 34.84,
+      "observed": {
+        "run_id": "sop_cc9fc4ad92ee",
+        "rendered_steps": 4
+      }
+    }
+  ]
+}
