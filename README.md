@@ -67,12 +67,11 @@ python -m chimera_patrol --demo
 | 文件 | 内容 | 时长 | 来源 | 许可 |
 |---|---|---|---|---|
 | `samples/videos/intrusion_real.mp4` | 仓库通道中两名戴安全帽、穿反光背心的工人行走，用于区域闯入与滞留 | 14 秒（由 `samples/raw/10817415-hd_1920_1080_30fps.mp4` 缩放为 960×540 得到） | Pexels，视频「Workers with Safety Helmets in Warehouse」，https://www.pexels.com/video/workers-with-safety-helmets-in-warehouse-10817415/ | Pexels License，可免费用于商业用途，无需署名 |
-| `samples/videos/false_positive.mp4` | 工厂烟囱排放蒸汽，傍晚光影变化，用于观察烟火模型的误报 | 30 秒（取原片第 15 秒起的 30 秒，缩放为 960×540） | 原片文件名 `13101854_3840_2160_30fps.mp4`，来源页面待确认（见下） | 待确认 |
+| `samples/videos/false_positive.mp4` | 工厂烟囱排放蒸汽，傍晚光影变化，用于观察烟火模型的误报 | 30 秒（取原片第 15 秒起的 30 秒，缩放为 960×540） | Pexels，视频「Industrial Smokestacks Emitting Steam at Dusk」，作者 SHOX ART，https://www.pexels.com/video/industrial-smokestacks-emitting-steam-at-dusk-30598869/ | Pexels License，可免费商用，无需署名 |
 
 - 原始素材放在 `samples/raw/`，该目录已被 `.gitignore` 排除（约 223 MB，其中 `13101854_3840_2160_30fps.mp4` 为 198 MB），不随仓库分发。在新环境中使用时，需要先把原始素材放回该目录，再运行 `python scripts/generate_samples.py` 重新剪辑。`samples/videos/` 中的剪辑结果已入库。
 - 剪辑由 `scripts/generate_samples.py` 完成（使用 imageio-ffmpeg 自带的 ffmpeg）。
 - 闯入视频的时长只有 14 秒，低于 20 秒的目标。演示时视频会循环播放（`video.loop: true`）。
-- 误报视频的来源页面与许可尚未核实，发布前需要补充。
 
 **演示路径**
 
